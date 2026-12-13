@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/evotechain
+    username: postgres
+    password: shubhi@31
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+app:
+  jwt:
+    secret: evotechain-super-secret-key-phase1-2026-java24-ready
+    expiration-ms: 86400000
