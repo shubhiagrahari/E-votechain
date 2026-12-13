@@ -30,8 +30,17 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/elections/**", "/api/candidates/**", "/api/votes/results/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/elections/**", "/api/candidates/**").hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/elections/**",
+                                "/api/candidates/**",
+                                "/api/votes/results/**",
+                                "/api/votes/verify/**"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/elections/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/candidates/**").hasAnyRole("ADMIN", "CANDIDATE")
+                        .requestMatchers(HttpMethod.POST, "/api/votes/**").hasRole("VOTER")
+                        .requestMatchers("/api/votes/audit/**").hasAnyRole("ADMIN", "AUDITOR")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

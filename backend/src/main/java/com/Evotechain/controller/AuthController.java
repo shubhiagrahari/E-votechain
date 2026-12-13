@@ -54,8 +54,13 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body(Map.of("error", "Email is already registered"));
         }
-
-        String assignedRole = "ADMIN".equalsIgnoreCase(request.role()) ? "ADMIN" : "VOTER";
+String requestedRole = request.role() == null ? "" : request.role().trim().toUpperCase();
+String assignedRole = switch (requestedRole) {
+    case "ADMIN" -> "ADMIN";
+    case "CANDIDATE" -> "CANDIDATE";
+    case "AUDITOR" -> "AUDITOR";
+    default -> "VOTER";
+};
 
         User user = new User();
         user.setFullName(request.fullName().trim());
